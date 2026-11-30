@@ -9,6 +9,8 @@ TubeAlfred supports two authentication paths. Use a team API key for REST and de
 
 Create keys from [API Keys in the TubeAlfred app](https://tubealfred.com/app/api-keys). The key must have the `youtube.read` scope for the public YouTube operations described in these docs.
 
+Select **Billing read (`billing.read`)** to call the [billing usage endpoint](/guides/api-concepts#check-credit-balance-and-usage). You can select it on its own or alongside `youtube.read`. Free-plan teams can use both scopes.
+
 For REST, send either header:
 
 ```http
