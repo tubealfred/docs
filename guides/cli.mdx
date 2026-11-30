@@ -27,7 +27,7 @@ Set the key in your shell environment:
 export TUBEALFRED_API_KEY=ta_live_...
 ```
 
-The examples on this page require a key with the `youtube.read` scope. See [Authentication](/guides/authentication) for key creation and storage guidance. Avoid placing the real value in shell history, checked-in environment files, or shared scripts.
+YouTube commands require `youtube.read`. The `tubealfred billing-usage` command requires `billing.read` and returns the full billing response. See [Authentication](/guides/authentication) for key creation and storage guidance. Avoid placing the real value in shell history, checked-in environment files, or shared scripts.
 
 ## Common workflows
 
@@ -54,5 +54,7 @@ Search public YouTube data:
 ```bash
 tubealfred search "creator economy" --format json
 ```
+
+For a compact billing response in monitoring scripts, use the [REST summary view](/guides/api-concepts#check-credit-balance-and-usage).
 
 Run `tubealfred --help` and the relevant subcommand help for the installed version's complete command and option list. For API semantics, schemas, and errors, use the production [OpenAPI specification](https://tubealfred.com/openapi.json).

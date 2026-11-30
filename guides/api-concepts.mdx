@@ -47,6 +47,38 @@ Costs vary by operation and can depend on the result, such as a resolved item or
 
 Do not copy prices, credit costs, or rate limits into long-lived client configuration. Read the generated [pricing and credits document](https://tubealfred.com/pricing.md), use operation metadata in the OpenAPI reference, and inspect the current rate-limit and billing fields returned by the service.
 
+### Check credit balance and usage
+
+Call `GET https://api.tubealfred.com/v1/billing/usage` with a team API key that has `billing.read`. With no `view` parameter, or with `view=full`, the response includes the team owner's balance and recent credit transactions, plus the team's 30-day usage and top endpoints.
+
+Use `view=summary` for credit monitoring:
+
+```bash
+curl --header "Authorization: Bearer $TUBEALFRED_API_KEY" \
+  'https://api.tubealfred.com/v1/billing/usage?view=summary'
+```
+
+```json
+{
+  "data": {
+    "balance": 1250,
+    "lifetime_credited": 2000,
+    "lifetime_debited": 750,
+    "usage": {
+      "last_30_days": {
+        "window_started_at": "2026-10-31T17:00:00+00:00",
+        "requests": 240,
+        "credits_used": 380
+      }
+    }
+  }
+}
+```
+
+Wallet totals belong to the team owner. The usage totals cover the team and include records from `window_started_at`, which is 30 days before the request rounded down to the hour.
+
+Both views cost zero credits and count toward the API key's existing rate limit. Respect `Retry-After` on HTTP `429`. Unsupported or empty `view` values return HTTP `422`.
+
 ## Versioning
 
 Public operations use `/v1/youtube/*`. Clients should tolerate additive response fields and new optional parameters within v1. Breaking changes use a new versioned path. Consult the production [full reference](https://tubealfred.com/llms-full.txt) for the current version and deprecation policy.
